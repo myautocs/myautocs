@@ -248,15 +248,29 @@
         </button>
       </form>
 
-      <!-- 카카오톡 문의 안내 배지 (링크 없음, 이미지만 표시) -->
+      <!-- 카카오톡 & 인스타그램 문의 안내 배지 (링크 없음, 이미지만 표시) -->
       <div class="mt-6 text-center">
-        <p class="text-sm text-slate-400 mb-3">카카오톡 상담도 가능합니다.</p>
-        <div class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#FEE500] text-[#191919] font-bold text-sm select-none">
-          <!-- 보유하신 이미지 파일이 있다면 아래 svg 대신 <img src="kakao-icon.png" alt="카카오톡" class="w-5 h-5" /> 로 교체하세요 -->
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.31 4.62 6.72-.2.74-.73 2.68-.84 3.1-.13.52.19.51.4.37.16-.11 2.57-1.74 3.61-2.45.72.1 1.46.16 2.21.16 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
-          </svg>
-          <span>카카오톡 1:1 문의</span>
+        <p class="text-sm text-slate-400 mb-3">카카오톡 및 인스타그램 DM 상담도 가능합니다.</p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <!-- 카카오톡 배지 -->
+          <div class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#FEE500] text-[#191919] font-bold text-sm select-none">
+            <!-- 보유하신 이미지 파일이 있다면 아래 svg 대신 <img src="kakao-icon.png" alt="카카오톡" class="w-5 h-5" /> 로 교체하세요 -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.31 4.62 6.72-.2.74-.73 2.68-.84 3.1-.13.52.19.51.4.37.16-.11 2.57-1.74 3.61-2.45.72.1 1.46.16 2.21.16 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+            </svg>
+            <span>카카오톡 1:1 문의</span>
+          </div>
+
+          <!-- 인스타그램 배지 -->
+          <div class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white font-bold text-sm select-none">
+            <!-- 보유하신 이미지 파일이 있다면 아래 svg 대신 <img src="insta-icon.png" alt="인스타그램" class="w-5 h-5" /> 로 교체하세요 -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>인스타그램 DM 문의</span>
+          </div>
         </div>
       </div>
     </div>
@@ -277,8 +291,18 @@
     </div>
   </div>
 
-  <!-- 우측 하단 플로팅 영역 (카카오톡 이미지 + AI 챗봇 버튼) -->
+  <!-- 우측 하단 플로팅 영역 (인스타그램 이미지 + 카카오톡 이미지 + AI 챗봇 버튼) -->
   <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3">
+    <!-- 인스타그램 이미지 아이콘 (링크 없음) -->
+    <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white shadow-xl flex items-center justify-center select-none" title="인스타그램 문의">
+      <!-- 보유하신 이미지 파일이 있다면 아래 svg 대신 <img src="insta-icon.png" alt="인스타그램" class="w-8 h-8 object-contain" /> 로 교체하세요 -->
+      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="인스타그램 이미지">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+    </div>
+
     <!-- 카카오톡 이미지 아이콘 (링크 없음) -->
     <div class="w-14 h-14 rounded-full bg-[#FEE500] text-[#191919] shadow-xl flex items-center justify-center select-none" title="카카오톡 문의">
       <!-- 보유하신 이미지 파일이 있다면 아래 svg 대신 <img src="kakao-icon.png" alt="카카오톡" class="w-8 h-8 object-contain" /> 로 교체하세요 -->
@@ -297,9 +321,9 @@
     </button>
   </div>
 
-  <!-- AI 상담 챗봇 위젯 -->
-  <div id="chatWidget" class="hidden fixed bottom-40 right-6 z-50 w-[350px] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
-    <div class="bg-slate-950 text-white px-4 py-3.5 flex items-center justify-between">
+  <!-- AI 상담 챗봇 위젯 (플로팅 아이콘 3개와 겹치지 않도록 위치 조정) -->
+  <div id="chatWidget" class="hidden fixed bottom-60 right-6 z-50 w-[350px] max-w-[calc(100vw-2rem)] max-h-[calc(100vh-16rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+    <div class="bg-slate-950 text-white px-4 py-3.5 flex items-center justify-between shrink-0">
       <div class="flex items-center gap-2.5">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
         <div>
@@ -320,14 +344,14 @@
     </div>
 
     <!-- 빠른 질문 칩 -->
-    <div class="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto">
+    <div class="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto shrink-0">
       <button onclick="sendQuickReply('구축 비용이 얼마인가요?')" class="shrink-0 text-xs px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 hover:bg-indigo-100">구축 비용</button>
       <button onclick="sendQuickReply('제작 기간은 얼마나 걸리나요?')" class="shrink-0 text-xs px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 hover:bg-indigo-100">제작 기간</button>
       <button onclick="sendQuickReply('카카오톡 연동도 되나요?')" class="shrink-0 text-xs px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 hover:bg-indigo-100">카카오톡 연동</button>
     </div>
 
     <!-- 입력창 -->
-    <form id="chatForm" class="p-3 bg-white border-t border-slate-200 flex gap-2">
+    <form id="chatForm" class="p-3 bg-white border-t border-slate-200 flex gap-2 shrink-0">
       <input id="chatInput" type="text" placeholder="메시지를 입력하세요..." class="flex-1 text-sm px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-indigo-500" />
       <button type="submit" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium">전송</button>
     </form>
@@ -460,8 +484,9 @@
       if (msg.includes('기간') || msg.includes('얼마나')) {
         return '요구사항 정리와 학습 데이터 수령 후 평균 2주 이내에 테스트 및 배포까지 완료됩니다.';
       }
-      if (msg.includes('카카오') || msg.includes('연동') || msg.includes('채널')) {
-        return '네! 웹사이트 위젯뿐만 아니라 카카오톡 채널, 네이버 톡톡, 슬랙, 사내 CRM까지 모두 연동 가능합니다.';
+      if (msg.includes('카카오') || msg.includes('연동') || msg.includes('채널') || msg.includes('인스타')) {
+        return '네! 웹사이트 위젯뿐만 아니라 카카오
+          톡 채널, 인스타그램 DM, 네이버 톡톡, 슬랙, 사내 CRM까지 모두 연동 가능합니다.';
       }
       return '좋은 질문입니다! 정확한 맞춤 안내를 위해 하단 무료 상담 폼에 연락처를 남겨주시면 담당 컨설턴트가 데모와 함께 안내해 드릴게요.';
     }
