@@ -247,6 +247,18 @@
           무료 상담 신청하기
         </button>
       </form>
+
+      <!-- 카카오톡 문의 안내 배지 (링크 없음, 이미지만 표시) -->
+      <div class="mt-6 text-center">
+        <p class="text-sm text-slate-400 mb-3">카카오톡 상담도 가능합니다.</p>
+        <div class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#FEE500] text-[#191919] font-bold text-sm select-none">
+          <!-- 보유하신 이미지 파일이 있다면 아래 svg 대신 <img src="kakao-icon.png" alt="카카오톡" class="w-5 h-5" /> 로 교체하세요 -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.31 4.62 6.72-.2.74-.73 2.68-.84 3.1-.13.52.19.51.4.37.16-.11 2.57-1.74 3.61-2.45.72.1 1.46.16 2.21.16 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+          </svg>
+          <span>카카오톡 1:1 문의</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -265,15 +277,28 @@
     </div>
   </div>
 
-  <!-- 우측 하단 플로팅 AI 챗봇 버튼 -->
-  <button onclick="toggleChatWidget()" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white shadow-xl flex items-center justify-center transition" aria-label="AI 상담 열기">
-    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
-    </svg>
-  </button>
+  <!-- 우측 하단 플로팅 영역 (카카오톡 이미지 + AI 챗봇 버튼) -->
+  <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3">
+    <!-- 카카오톡 이미지 아이콘 (링크 없음) -->
+    <div class="w-14 h-14 rounded-full bg-[#FEE500] text-[#191919] shadow-xl flex items-center justify-center select-none" title="카카오톡 문의">
+      <!-- 보유하신 이미지 파일이 있다면 아래 svg 대신 <img src="kakao-icon.png" alt="카카오톡" class="w-8 h-8 object-contain" /> 로 교체하세요 -->
+      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-label="카카오톡 이미지">
+        <path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.31 4.62 6.72-.2.74-.73 2.68-.84 3.1-.13.52.19.51.4.37.16-.11 2.57-1.74 3.61-2.45.72.1 1.46.16 2.21.16 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+      </svg>
+    </div>
+
+    <!-- AI 챗봇 버튼 -->
+    <button onclick="toggleChatWidget()"
+            class="w-14 h-14 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white shadow-xl flex items-center justify-center transition"
+            aria-label="AI 상담 열기">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+      </svg>
+    </button>
+  </div>
 
   <!-- AI 상담 챗봇 위젯 -->
-  <div id="chatWidget" class="hidden fixed bottom-24 right-6 z-50 w-[350px] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+  <div id="chatWidget" class="hidden fixed bottom-40 right-6 z-50 w-[350px] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
     <div class="bg-slate-950 text-white px-4 py-3.5 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
@@ -409,7 +434,7 @@
       document.getElementById('successModal').classList.add('hidden');
     }
 
-    // 5. AI 챗봇 위젯 (데모 응답 + 백엔드 API 연동 포인트)
+    // 5. AI 챗봇 위젯
     const chatWidget = document.getElementById('chatWidget');
     const chatMessages = document.getElementById('chatMessages');
     const chatInput = document.getElementById('chatInput');
@@ -427,7 +452,6 @@
       chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
-    // 실제 서비스 시 이 함수를 백엔드(예: /api/chat -> Gemini API) 호출로 교체하세요.
     async function getBotReply(message) {
       const msg = message.toLowerCase();
       if (msg.includes('비용') || msg.includes('가격') || msg.includes('얼마')) {
